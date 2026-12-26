@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алексей Куксенко - Портфолио проектов: боты, веб-инструменты и автоматизация</title>
+  <meta name="description" content="Портфолио проектов Алексея Куксенко: Telegram-боты с Mini App и Google Таблицами, веб-калькуляторы с выгрузкой PDF и автоматизация интерфейсных роликов." />
+  <meta property="og:title" content="Алексей Куксенко - Портфолио проектов: боты, веб-инструменты и автоматизация" />
+  <meta property="og:description" content="Живые демо: веб-калькулятор с PDF, Telegram-бот с квизом и Google Таблицами, конвейер UI-роликов на Remotion." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0B0C'/%3E%3Crect x='4' y='54' width='56' height='6' fill='%23FF3B1F'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial Black, sans-serif' font-weight='900' font-size='26' fill='%23F2F0EA'%3EAK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Unbounded:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F2F0EA;
+      --sheet: #FAF9F5;
+      --carbon: #0B0B0C;
+      --charcoal: #16161A;
+      --ink: #0B0B0C;
+      --muted: #4A4A4F;
+      --on-dark: #F2F0EA;
+      --muted-dark: #A6A6AE;
+      --vermilion: #FF3B1F;
+      --acid: #D4FF2B;
+      --border-dark: #33333A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0px !important; }
+    ::selection { background: var(--acid); color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Golos Text", system-ui, sans-serif;
+      overflow-x: hidden;
+      min-width: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    .mono { font-family: "IBM Plex Mono", monospace; font-weight: 700; letter-spacing: 0.08em; }
+    .unb { font-family: "Unbounded", sans-serif; }
+    .cond { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 900; line-height: 0.88; }
+    .ital { font-family: "Cormorant Garamond", serif; font-weight: 700; font-style: italic; }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      height: 70px; background: var(--paper); border-bottom: 2px solid var(--ink);
+      display: flex; align-items: stretch; justify-content: space-between;
+    }
+    .nav-left { display: flex; align-items: stretch; min-width: 0; }
+    .ak-box {
+      width: 70px; background: var(--carbon); color: var(--paper);
+      font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 20px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand {
+      display: flex; align-items: center; padding: 0 22px;
+      font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 13.5px; letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; align-items: center; gap: 36px; padding-right: 32px; }
+    .nav-links a { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; }
+    .nav-links a:hover { color: var(--vermilion); }
+    .nav-cta {
+      background: var(--vermilion); color: var(--paper);
+      border-left: 2px solid var(--ink);
+      padding: 0 34px; display: flex; align-items: center; justify-content: center;
+      font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.08em;
+      white-space: nowrap; transition: background 0.12s ease;
+    }
+    .nav-cta:hover { background: var(--carbon); color: var(--acid); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 18px 28px; border: 1.5px solid var(--ink);
+      font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 12.5px; letter-spacing: 0.06em;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+    .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); }
+    .btn-verm { background: var(--vermilion); color: var(--paper); }
+    .btn-sheet { background: var(--sheet); color: var(--ink); }
+    .btn-acid-shadow { box-shadow: 5px 5px 0 var(--acid); border-color: var(--vermilion); }
+    .btn-acid-shadow:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--acid); }
+
+    /* Swiss Editorial Figure Plate */
+    .plate {
+      border: 1.5px solid var(--ink);
+      background: var(--sheet);
+      box-shadow: 6px 6px 0 var(--ink);
+      overflow: hidden;
+    }
+    .plate.dark {
+      border-color: var(--border-dark);
+      background: var(--charcoal);
+      box-shadow: 6px 6px 0 var(--vermilion);
+    }
+    .plate-cap {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--ink);
+      font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 10px; letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .plate.dark .plate-cap {
+      background: var(--carbon);
+      border-bottom-color: var(--border-dark);
+      color: var(--acid);
+    }
+    .plate-img { width: 100%; display: block; object-fit: cover; max-width: 100%; }
+    .plate-img.r169 { aspect-ratio: 16/9; }
+    .plate-img.rpdf { aspect-ratio: 1182/816; }
+    .plate-img.rmob { aspect-ratio: 599/1186; max-height: 440px; object-fit: contain; background: var(--sheet); }
+    .plate-img.rmini { aspect-ratio: 670/1160; max-height: 440px; object-fit: contain; background: var(--charcoal); }
+    .plate-img.r916 { aspect-ratio: 9/16; }
+    .plate-img.hidden { display: none; }
+
+    /* Interactive Plate Switcher Tabs */
+    .plate-tabs { display: flex; flex-wrap: wrap; border: 1.5px solid var(--ink); margin-top: 22px; width: fit-content; }
+    .plate-tabs.dark { border-color: var(--border-dark); }
+    .ptab {
+      padding: 9px 14px;
+      font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 10.5px; letter-spacing: 0.06em;
+      border-right: 1.5px solid var(--ink);
+      background: var(--paper); color: var(--ink);
+      transition: background 0.1s ease, color 0.1s ease;
+    }
+    .ptab:last-child { border-right: none; }
+    .ptab:hover { background: var(--sheet); }
+    .ptab.active { background: var(--carbon); color: var(--acid); }
+    .plate-tabs.dark .ptab { border-right-color: var(--border-dark); background: var(--charcoal); color: var(--muted-dark); }
+    .plate-tabs.dark .ptab.active { background: var(--acid); color: var(--ink); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); border-bottom: 2px solid var(--ink); }
+    .hero-left { padding: 56px clamp(20px, 4vw, 56px); border-right: 2px solid var(--ink); min-width: 0; }
+    .eyebrow { display: inline-block; background: var(--carbon); color: var(--acid); font-size: 10.5px; padding: 8px 12px; }
+    .hero-h1 {
+      font-family: "Unbounded", sans-serif; font-weight: 900;
+      font-size: clamp(24px, 3.5vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin-top: 26px;
+    }
+    .hero-slab {
+      display: inline-block; margin-top: 14px; background: var(--vermilion); color: var(--paper);
+      border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+      padding: 10px 22px; font-family: "Unbounded", sans-serif; font-weight: 900;
+      font-size: clamp(20px, 2.8vw, 38px); letter-spacing: -0.02em; line-height: 1;
+    }
+    .hero-ital { font-size: clamp(21px, 2.2vw, 30px); color: var(--muted); line-height: 1.15; margin-top: 26px; max-width: 680px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 34px; }
+
+    .hero-right { background: var(--carbon); color: var(--paper); padding: 48px clamp(20px, 3.2vw, 44px); min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+    .live-tag { display: inline-block; align-self: flex-start; background: var(--acid); color: var(--ink); font-size: 10.5px; padding: 7px 12px; }
+    .hero-specs { margin-top: 4px; }
+    .hspec-row { display: grid; grid-template-columns: 156px minmax(0, 1fr); align-items: center; padding: 16px 0; border-top: 1.5px solid var(--border-dark); gap: 14px; }
+    .hspec-val { font-size: 40px; }
+    .hspec-val.acid { color: var(--acid); }
+    .hspec-lbl { font-size: 11px; color: var(--muted-dark); line-height: 1.35; }
+
+    /* Static 4-cell Swiss Index Ledger */
+    .index-ledger {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--carbon); border-bottom: 2px solid var(--ink);
+    }
+    .idx-cell {
+      padding: 15px 24px; border-right: 1px solid var(--border-dark);
+      display: flex; align-items: center; gap: 10px;
+      font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 11px; letter-spacing: 0.08em; color: var(--on-dark);
+    }
+    .idx-cell:last-child { border-right: none; }
+    .idx-num { color: var(--acid); flex-shrink: 0; }
+    .idx-num.verm { color: var(--vermilion); }
+
+    /* Asymmetric Capabilities Grid */
+    .caps { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr); border-bottom: 2px solid var(--ink); }
+    .cap { padding: 36px clamp(20px, 3vw, 40px); border-right: 2px solid var(--ink); background: var(--paper); display: flex; flex-direction: column; min-width: 0; }
+    .cap:first-child { background: var(--sheet); }
+    .cap:last-child { border-right: none; }
+    .cap-head { display: flex; align-items: center; justify-content: space-between; }
+    .lead-card {
+      background: var(--charcoal); border: 1.5px solid var(--border-dark);
+      box-shadow: 5px 5px 0 var(--acid); padding: 14px 16px;
+    }
+    .lead-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-dark); padding-bottom: 9px; margin-bottom: 8px; }
+    .lead-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid rgba(51,51,58,0.55); }
+    .lead-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .lead-k { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 9.5px; letter-spacing: 0.08em; color: var(--muted-dark); flex-shrink: 0; }
+    .lead-v { font-size: 13px; color: var(--on-dark); text-align: right; }
+    .lead-v.acid { color: var(--acid); font-weight: 600; }
+    .cap-idx { font-size: 80px; }
+    .cap-idx.verm { color: var(--vermilion); }
+    .cap-rule { height: 1.5px; background: var(--ink); margin: 14px 0 22px; }
+    .cap-title { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
+    .cap-desc { font-size: 15.5px; color: var(--muted); line-height: 1.5; margin-top: 14px; flex: 1; }
+    .cap-stack { font-size: 11px; margin-top: 28px; }
+
+    /* Blueprint Architecture Band */
+    .bp-band {
+      background: var(--sheet); border-bottom: 2px solid var(--ink);
+      padding: 36px clamp(20px, 4vw, 56px);
+      display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 36px; align-items: center;
+    }
+    .bp-svg { width: 100%; height: auto; display: block; }
+    .bp-node { transition: transform 0.12s ease; cursor: default; }
+    .bp-node:hover { transform: translateY(-2px); }
+
+    /* Projects */
+    .case-band { border-bottom: 2px solid var(--ink); padding: 64px clamp(20px, 4vw, 56px); }
+    .case-band.dark { background: var(--carbon); color: var(--paper); }
+    .case-band.sheet { background: var(--sheet); }
+    .tag { display: inline-block; padding: 6px 12px; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 10.5px; letter-spacing: 0.08em; }
+    .tag-dark { background: var(--carbon); color: var(--acid); }
+    .tag-acid { background: var(--acid); color: var(--ink); }
+    .tag-verm { background: var(--vermilion); color: var(--paper); }
+
+    .c1-grid { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+    .c1-title { font-family: "Unbounded", sans-serif; font-weight: 900; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.06; letter-spacing: -0.02em; margin-top: 20px; }
+    .c1-desc { font-size: 16px; line-height: 1.5; color: var(--muted); margin-top: 20px; }
+
+    .c2-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.85fr); gap: 36px; align-items: start; margin-top: 28px; }
+    .c3-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr) 320px; gap: clamp(24px, 4vw, 56px); align-items: center; }
+    .c3-stats { border-left: 2px solid var(--ink); padding-left: 36px; display: flex; flex-direction: column; gap: 32px; }
+
+    /* Stack & Format Matrix */
+    .stack-sec { padding: 68px clamp(20px, 4vw, 56px); }
+    .p-table { margin-top: 32px; border: 1.5px solid var(--ink); }
+    .p-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) 210px 180px; align-items: center; padding: 20px 24px; border-bottom: 1.5px solid var(--ink); background: var(--sheet); gap: 16px; }
+    .p-row:last-child { border-bottom: none; }
+    .p-row.feat { background: var(--carbon); color: var(--paper); padding: 26px 24px; }
+    .p-idx { font-size: 44px; }
+    .p-row.feat .p-idx { color: var(--acid); }
+    .p-name { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 16.5px; }
+    .p-desc { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+    .p-row.feat .p-desc { color: var(--muted-dark); }
+    .p-val { font-size: 36px; color: var(--vermilion); }
+    .p-row.feat .p-val { color: var(--acid); }
+    .p-term { font-size: 10.5px; color: var(--muted); text-align: right; line-height: 1.35; }
+    .p-row.feat .p-term { color: var(--on-dark); }
+
+    /* Footer */
+    .footer { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); border-top: 2px solid var(--acid); background: var(--carbon); color: var(--paper); }
+    .f-left { padding: 64px clamp(20px, 4vw, 56px); }
+    .f-right { background: var(--vermilion); padding: 64px clamp(20px, 3.8vw, 52px); color: var(--paper); display: flex; flex-direction: column; justify-content: space-between; }
+    .f-links { display: flex; flex-direction: column; gap: 18px; margin: 28px 0; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: clamp(14px, 1.35vw, 19px); word-break: break-word; }
+
+    /* Mobile */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .brand { font-size: 11px; padding: 0 10px; }
+      .ak-box { width: 52px; font-size: 15px; }
+      .nav { height: 56px; width: 100%; max-width: 100%; }
+      .nav-cta { padding: 0 12px; font-size: 10px; }
+      .hero-left, .hero-right, .bp-band, .case-band, .stack-sec, .f-left, .f-right, .cap, .plate { max-width: 100%; min-width: 0; overflow-x: hidden; }
+      .hero, .bp-band, .caps, .c1-grid, .c2-grid, .c3-grid, .footer, .index-ledger { display: grid; grid-template-columns: minmax(0, 1fr) !important; width: 100%; max-width: 100%; }
+      .hero-left > *, .hero-right > *, .bp-band > *, .c1-grid > *, .c2-grid > *, .c3-grid > * { min-width: 0; max-width: 100%; }
+      .idx-cell { border-right: none; border-bottom: 1px solid var(--border-dark); padding: 12px 16px; }
+      .idx-cell:last-child { border-bottom: none; }
+      .lead-v { font-size: 12px; }
+      .bp-svg { width: 100%; max-width: 100%; }
+      .hero-h1 { font-size: 20px; }
+      .hero-slab { font-size: 17px; }
+      .hero-left { border-right: none; border-bottom: 2px solid var(--ink); padding: 28px 16px; }
+      .hero-right { padding: 28px 16px; }
+      .hspec-row { grid-template-columns: 118px minmax(0, 1fr); }
+      .hspec-val { font-size: 32px; }
+      .cap { border-right: none; border-bottom: 2px solid var(--ink); padding: 28px 16px; }
+      .cap:last-child { border-bottom: none; }
+      .case-band, .bp-band, .stack-sec, .f-left, .f-right { padding: 32px 16px; }
+      .c3-stats { border-left: none; border-top: 2px solid var(--ink); padding: 24px 0 0; }
+      .p-row { grid-template-columns: 44px minmax(0, 1fr); padding: 16px; }
+      .p-val, .p-term { grid-column: 2; text-align: left; }
+      .btn { width: 100%; font-size: 11px; padding: 16px 14px; }
+      .plate-tabs { width: 100%; }
+      .ptab { flex: 1; text-align: center; font-size: 9.5px; padding: 9px 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-left">
+      <div class="ak-box">AK</div>
+      <div class="brand">АЛЕКСЕЙ КУКСЕНКО</div>
+    </div>
+    <nav class="nav-links">
+      <a href="#projects">ПРОЕКТЫ</a>
+      <a href="#skills">ЗАДАЧИ</a>
+      <a href="#stack">СТЕК</a>
+      <a href="#contact">КОНТАКТ</a>
+    </nav>
+    <a class="nav-cta" href="mailto:aleksey.kuksenko.main@gmail.com">СВЯЗАТЬСЯ -&gt;</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <span class="mono eyebrow">ПОРТФОЛИО ПРОЕКТОВ / МОСКВА, МСК</span>
+      <h1 class="hero-h1">СОБИРАЮ БОТОВ,<br>ВЕБ-ИНСТРУМЕНТЫ<br>И АВТОМАТИЗАЦИЮ</h1>
+      <div class="hero-slab">С ЖИВЫМИ ДЕМО</div>
+      <div class="ital hero-ital">веб-калькуляторы с PDF, Telegram-боты с Google Таблицами и анимация интерфейсов</div>
+      <div class="hero-actions">
+        <a class="btn btn-verm" href="#projects">СМОТРЕТЬ ПРОЕКТЫ -&gt;</a>
+        <a class="btn btn-sheet" href="mailto:aleksey.kuksenko.main@gmail.com">НАПИСАТЬ НА ПОЧТУ</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <span class="mono live-tag">ПОСЛЕДНИЙ ОПЫТ</span>
+      <figure class="plate dark">
+        <figcaption class="plate-cap">
+          <span>CHISTO-PO-DELU.APP</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="5" y1="0" x2="5" y2="10" stroke="#D4FF2B" stroke-width="1.5"/><line x1="0" y1="5" x2="10" y2="5" stroke="#D4FF2B" stroke-width="1.5"/></svg>
+        </figcaption>
+        <img class="plate-img r169" src="./assets/cleaning_desktop_clean.png" alt="Демо-калькулятор уборки" />
+      </figure>
+      <div class="hero-specs">
+        <div class="hspec-row"><span class="cond hspec-val">С 09.2025</span><span class="mono hspec-lbl">ОНЛАЙН-ПРОЕКТЫ И ВЕБ-СЕРВИСЫ</span></div>
+        <div class="hspec-row"><span class="cond hspec-val acid">3 ПРОЕКТА</span><span class="mono hspec-lbl">МОЖНО ОТКРЫТЬ И ПРОВЕРИТЬ ВЖИВУЮ</span></div>
+        <div class="hspec-row"><span class="cond hspec-val">ГПХ / СЗ</span><span class="mono hspec-lbl">ОФИЦИАЛЬНОЕ ОФОРМЛЕНИЕ, ЧЕКИ НПД</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="index-ledger" aria-label="Ключевые направления">
+    <div class="idx-cell"><span class="idx-num">01 /</span><span>TELEGRAM-БОТЫ И MINI APP</span></div>
+    <div class="idx-cell"><span class="idx-num">02 /</span><span>ВЕБ-ИНТЕРФЕЙСЫ И PDF</span></div>
+    <div class="idx-cell"><span class="idx-num">03 /</span><span>GOOGLE ТАБЛИЦЫ И СКРИПТЫ</span></div>
+    <div class="idx-cell"><span class="idx-num verm">04 /</span><span>AI И UI-РОЛИКИ</span></div>
+  </div>
+
+  <section id="skills" class="caps">
+    <div class="cap">
+      <div class="cap-head">
+        <div class="cond cap-idx verm">01</div>
+        <span class="tag tag-acid">ОСНОВНОЕ</span>
+      </div>
+      <div class="cap-rule"></div>
+      <div class="cap-title">БОТЫ И АВТОМАТИЗАЦИЯ</div>
+      <div class="cap-desc">Сценарии сбора заявок, квизы, проверка подписки, автодожим по таймеру, витрины Mini App и мгновенная запись данных в Google Таблицы.</div>
+      <div class="mono cap-stack" style="color:var(--vermilion);">PYTHON / AIOGRAM / GOOGLE SHEETS</div>
+    </div>
+    <div class="cap">
+      <div class="cond cap-idx">02</div>
+      <div class="cap-rule"></div>
+      <div class="cap-title">ВЕБ-ИНСТРУМЕНТЫ И PDF</div>
+      <div class="cap-desc">Адаптивные страницы, калькуляторы расчёта сметы, интерактивные схемы, формы обратной связи и выгрузка документов в PDF.</div>
+      <div class="mono cap-stack">HTML / CSS / JAVASCRIPT</div>
+    </div>
+    <div class="cap">
+      <div class="cond cap-idx">03</div>
+      <div class="cap-rule"></div>
+      <div class="cap-title">ТАБЛИЦЫ, AI И UI-РОЛИКИ</div>
+      <div class="cap-desc">Структурирование данных и формул в Google Таблицах, автоматизация рутины со скриптами и создание интерфейсных роликов на Remotion.</div>
+      <div class="mono cap-stack">SQLITE / APPS SCRIPT / REMOTION</div>
+    </div>
+  </section>
+
+  <!-- Inline SVG Workflow Blueprint -->
+  <section class="bp-band" aria-label="Подход к задачам">
+    <div>
+      <div class="mono" style="color:var(--vermilion);font-size:10.5px;">ПОДХОД К ЗАДАЧАМ</div>
+      <div class="mono" style="font-size:13px;margin-top:8px;line-height:1.45;">ОТ ПОСТАНОВКИ ДО РАБОЧЕЙ ССЫЛКИ</div>
+    </div>
+    <svg class="bp-svg" viewBox="0 0 820 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="bp-node">
+        <rect x="2" y="12" width="222" height="58" fill="#F2F0EA" stroke="#0B0B0C" stroke-width="2"/>
+        <rect x="16" y="34" width="10" height="10" fill="#0B0B0C"/>
+        <text x="38" y="37" fill="#0B0B0C" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="11">01 / РАЗБОР ТЗ</text>
+        <text x="38" y="54" fill="#4A4A4F" font-family="Golos Text, sans-serif" font-size="10.5">Уточняю логику и крайние случаи</text>
+      </g>
+      <line x1="224" y1="41" x2="292" y2="41" stroke="#0B0B0C" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M284 35L294 41L284 47" stroke="#0B0B0C" stroke-width="2"/>
+      <g class="bp-node">
+        <rect x="299" y="12" width="222" height="58" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="2"/>
+        <rect x="313" y="34" width="10" height="10" fill="#D4FF2B"/>
+        <text x="335" y="37" fill="#D4FF2B" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="11">02 / СБОРКА ДЕМО</text>
+        <text x="335" y="54" fill="#F2F0EA" font-family="Golos Text, sans-serif" font-size="10.5">Тестовая ссылка и проверка руками</text>
+      </g>
+      <line x1="521" y1="41" x2="589" y2="41" stroke="#0B0B0C" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M581 35L591 41L581 47" stroke="#0B0B0C" stroke-width="2"/>
+      <g class="bp-node">
+        <rect x="596" y="12" width="222" height="58" fill="#FF3B1F" stroke="#0B0B0C" stroke-width="2"/>
+        <rect x="610" y="34" width="10" height="10" fill="#FAF9F5"/>
+        <text x="632" y="37" fill="#FAF9F5" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="11">03 / ЗАПУСК</text>
+        <text x="632" y="54" fill="#FAF9F5" font-family="Golos Text, sans-serif" font-size="10.5">Правки, передача кода и инструкция</text>
+      </g>
+      <line x1="8" y1="0" x2="8" y2="8" stroke="#0B0B0C" stroke-width="1.5"/><line x1="4" y1="4" x2="12" y2="4" stroke="#0B0B0C" stroke-width="1.5"/>
+      <line x1="812" y1="0" x2="812" y2="8" stroke="#0B0B0C" stroke-width="1.5"/><line x1="808" y1="4" x2="816" y2="4" stroke="#0B0B0C" stroke-width="1.5"/>
+    </svg>
+  </section>
+
+  <!-- PROJECT 01 with Interactive Figure Plate Switcher -->
+  <section id="projects" class="case-band">
+    <div class="c1-grid">
+      <div>
+        <span class="tag tag-dark">ПРОЕКТ 01 / ВЕБ-ИНСТРУМЕНТ</span>
+        <h2 class="c1-title">Калькулятор уборки<br>«Чисто и по делу»</h2>
+        <p class="c1-desc">Собрал адаптивный веб-калькулятор с интерактивной планировкой 4 комнат, расчётом по 6 параметрам, учётом минимального заказа и выгрузкой готовой сметы в PDF за 1 клик.</p>
+        <div class="plate-tabs" role="tablist" aria-label="Виды проекта клининга">
+          <button class="ptab active" type="button" data-group="c1" data-target="c1-desk" data-cap="ВЕРСИЯ ДЛЯ ПК">ПК</button>
+          <button class="ptab" type="button" data-group="c1" data-target="c1-pdf" data-cap="ГОТОВАЯ СМЕТА PDF">PDF-СМЕТА</button>
+          <button class="ptab" type="button" data-group="c1" data-target="c1-mob" data-cap="МОБИЛЬНАЯ ВЕРСИЯ">ТЕЛЕФОН</button>
+        </div>
+        <div style="margin-top:26px;">
+          <a class="btn btn-sheet" href="https://chisto-po-delu.netlify.app/" target="_blank" rel="noopener">ОТКРЫТЬ ДЕМО -&gt;</a>
+        </div>
+      </div>
+      <figure class="plate">
+        <figcaption class="plate-cap">
+          <span id="c1-cap">ВЕРСИЯ ДЛЯ ПК</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="5" y1="0" x2="5" y2="10" stroke="#0B0B0C" stroke-width="1.5"/><line x1="0" y1="5" x2="10" y2="5" stroke="#0B0B0C" stroke-width="1.5"/></svg>
+        </figcaption>
+        <img id="c1-desk" class="plate-img r169" data-panel="c1" src="./assets/cleaning_desktop_clean.png" alt="Калькулятор уборки для ПК" />
+        <img id="c1-pdf" class="plate-img rpdf hidden" data-panel="c1" src="./assets/cleaning_pdf_clean.png" alt="Готовая смета PDF" />
+        <img id="c1-mob" class="plate-img rmob hidden" data-panel="c1" src="./assets/cleaning_mobile_clean.png" alt="Мобильная версия калькулятора" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROJECT 02 Dark Keynote -->
+  <section class="case-band dark">
+    <span class="tag tag-acid">ПРОЕКТ 02 / TELEGRAM-БОТ</span>
+    <h2 class="unb" style="font-size:clamp(22px,2.5vw,34px);font-weight:900;letter-spacing:-0.02em;margin-top:16px;">Telegram-бот с квизом, Mini App и Google Таблицей</h2>
+    <div class="c2-grid">
+      <figure class="plate dark">
+        <figcaption class="plate-cap">
+          <span id="c2-cap">КВИЗ И GOOGLE ТАБЛИЦА</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="5" y1="0" x2="5" y2="10" stroke="#D4FF2B" stroke-width="1.5"/><line x1="0" y1="5" x2="10" y2="5" stroke="#D4FF2B" stroke-width="1.5"/></svg>
+        </figcaption>
+        <img id="c2-quiz" class="plate-img r169" data-panel="c2" src="./assets/bot_demo_quiz.png" alt="Квиз и Google Таблица" />
+        <img id="c2-mini" class="plate-img rmini hidden" data-panel="c2" src="./assets/bot_demo_miniapp.png" alt="Витрина Mini App" />
+      </figure>
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="plate-tabs dark" style="margin-top:0;" role="tablist" aria-label="Виды проекта бота">
+          <button class="ptab active" type="button" data-group="c2" data-target="c2-quiz" data-cap="КВИЗ И GOOGLE ТАБЛИЦА">КВИЗ И ТАБЛИЦА</button>
+          <button class="ptab" type="button" data-group="c2" data-target="c2-mini" data-cap="ВИТРИНА MINI APP">MINI APP</button>
+        </div>
+        <p style="font-size:15.5px;line-height:1.55;color:var(--muted-dark);">Реализовал бота с 3-шаговым опросом, проверкой подписки на канал, выдачей PDF-файла, таймером напоминаний, витриной 4 тарифов в Mini App и записью каждой заявки в Google Таблицу за 1-2 секунды.</p>
+        <div class="lead-card">
+          <div class="lead-head">
+            <span class="mono" style="font-size:9.5px;color:var(--acid);">НОВАЯ ЗАЯВКА В TELEGRAM</span>
+            <span style="width:8px;height:8px;background:var(--acid);display:inline-block;"></span>
+          </div>
+          <div class="lead-row"><span class="lead-k">КЛИЕНТ</span><span class="lead-v">Сергей</span></div>
+          <div class="lead-row"><span class="lead-k">ЦЕЛЬ</span><span class="lead-v">Подготовка к экзамену</span></div>
+          <div class="lead-row"><span class="lead-k">ФОРМАТ</span><span class="lead-v">Мини-группа до 5 человек</span></div>
+          <div class="lead-row"><span class="lead-k">ТАБЛИЦА</span><span class="lead-v acid">Строка добавлена автоматически</span></div>
+        </div>
+        <a class="btn btn-verm btn-acid-shadow" href="https://t.me/voronka_demo2026_bot" target="_blank" rel="noopener">ПРОВЕРИТЬ БОТА -&gt;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 03 WorkUI -->
+  <section class="case-band sheet">
+    <div class="c3-grid">
+      <figure class="plate">
+        <figcaption class="plate-cap">
+          <span>ДЕМО UI-РОЛИКА</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="5" y1="0" x2="5" y2="10" stroke="#0B0B0C" stroke-width="1.5"/><line x1="0" y1="5" x2="10" y2="5" stroke="#0B0B0C" stroke-width="1.5"/></svg>
+        </figcaption>
+        <img class="plate-img r916" src="./assets/workui_motion_frame.png" alt="Демо UI-ролика" />
+      </figure>
+      <div>
+        <span class="tag tag-verm">ПРОЕКТ 03 / ИНТЕРФЕЙСНОЕ ВИДЕО</span>
+        <h2 class="unb" style="font-size:clamp(24px,2.9vw,38px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-top:18px;">Автоматизация<br>UI-роликов</h2>
+        <p style="font-size:16.5px;color:var(--muted);line-height:1.52;margin-top:18px;">Собрал конвейер анимации реального интерфейса на Remotion с динамическими субтитрами и чистой русской озвучкой для коротких продуктовых роликов.</p>
+      </div>
+      <div class="c3-stats">
+        <div><div class="cond" style="font-size:58px;">REMOTION</div><div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px;">АНИМАЦИЯ РЕАЛЬНОГО ИНТЕРФЕЙСА</div></div>
+        <div><div class="cond" style="font-size:58px;">WHISPER</div><div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px;">АВТОМАТИЧЕСКИЕ ТАЙМКОДЫ СУБТИТРОВ</div></div>
+        <div><div class="cond" style="font-size:58px;color:var(--vermilion);">PYTHON</div><div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px;">СКРИПТЫ СБОРКИ И ПРОВЕРКИ</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="stack-sec">
+    <div class="mono" style="color:var(--vermilion);font-size:12px;">ОПЫТ И ИНСТРУМЕНТЫ / СЕНТЯБРЬ 2025 - НАСТОЯЩЕЕ ВРЕМЯ</div>
+    <h2 class="unb" style="font-size:clamp(26px,3vw,42px);font-weight:900;letter-spacing:-0.03em;margin-top:10px;">СТЕК И ФОРМАТ РАБОТЫ</h2>
+    <div class="p-table">
+      <div class="p-row"><div class="cond p-idx">01</div><div><div class="p-name">Последнее место работы</div><div class="p-desc">Онлайн-проекты и веб-сервисы. Разработка Telegram-ботов, веб-инструментов и автоматизация таблиц.</div></div><div class="cond p-val">С 09.2025</div><div class="mono p-term">ГПХ И САМОЗАНЯТОСТЬ</div></div>
+      <div class="p-row"><div class="cond p-idx">02</div><div><div class="p-name">Боты и автоматизация</div><div class="p-desc">Python, aiogram, Telegram Bot API, Mini App, сценарии квизов, вебхуки и логика рассылок.</div></div><div class="cond p-val">PYTHON</div><div class="mono p-term">ОСНОВНОЙ СТЕК</div></div>
+      <div class="p-row"><div class="cond p-idx">03</div><div><div class="p-name">Веб и интерфейсы</div><div class="p-desc">HTML, CSS, JavaScript, адаптивная вёрстка под телефон, калькуляторы, генерация PDF и Figma.</div></div><div class="cond p-val">HTML / JS</div><div class="mono p-term">ВЕБ-ИНСТРУМЕНТЫ</div></div>
+      <div class="p-row"><div class="cond p-idx">04</div><div><div class="p-name">Таблицы, базы и AI</div><div class="p-desc">Google Таблицы, формулы, Apps Script, SQLite, парсинг данных, промпт-инжиниринг и LLM.</div></div><div class="cond p-val">SHEETS / AI</div><div class="mono p-term">ДАННЫЕ И СКРИПТЫ</div></div>
+      <div class="p-row feat"><div class="cond p-idx">05</div><div><div class="p-name">Формат и график работы</div><div class="p-desc">Удалённо по Москве и РФ, будни вечером 16:00-22:00 МСК и выходные, 15-25 часов в неделю. Самозанятость оформлена.</div></div><div class="cond p-val">УДАЛЁННО</div><div class="mono p-term">МОСКВА, МСК</div></div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer">
+    <div class="f-left">
+      <div class="mono" style="color:var(--acid);font-size:12px;">ОТКРЫТ К ПРЕДЛОЖЕНИЯМ</div>
+      <h2 class="unb" style="font-size:clamp(26px,3.5vw,46px);font-weight:900;line-height:1.04;letter-spacing:-0.03em;margin-top:16px;">ГОТОВ ВЫПОЛНИТЬ<br>ТЕСТОВОЕ ЗАДАНИЕ</h2>
+      <p style="font-size:16.5px;color:var(--muted-dark);line-height:1.48;margin-top:18px;max-width:660px;">Пришлите описание задачи или позиции на почту или в Telegram - быстро отвечу и покажу детали по любому проекту.</p>
+      <div style="margin-top:34px;">
+        <a class="btn btn-verm btn-acid-shadow" href="https://t.me/aleksey_kuksenko">НАПИСАТЬ В TELEGRAM -&gt;</a>
+      </div>
+    </div>
+    <div class="f-right">
+      <div class="mono" style="color:var(--carbon);font-size:12px;">КОНТАКТЫ ДЛЯ СВЯЗИ</div>
+      <div class="f-links">
+        <a style="font-size:15px;" href="mailto:aleksey.kuksenko.main@gmail.com">aleksey.kuksenko.main@gmail.com</a>
+        <a href="https://t.me/aleksey_kuksenko">@aleksey_kuksenko</a>
+        <a href="https://github.com/aleksey-kuksenko" target="_blank" rel="noopener">github.com/aleksey-kuksenko</a>
+        <a href="https://vc.ru/id6223673" target="_blank" rel="noopener">vc.ru/id6223673</a>
+      </div>
+      <div class="mono" style="color:var(--carbon);font-size:10.5px;line-height:1.5;">ОФОРМЛЕНИЕ: ГПХ И САМОЗАНЯТОСТЬ<br>МОСКВА, ВРЕМЯ МСК</div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.ptab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        const target = btn.dataset.target;
+        const cap = btn.dataset.cap;
+        document.querySelectorAll(`.ptab[data-group="${group}"]`).forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll(`[data-panel="${group}"]`).forEach((img) => {
+          img.classList.toggle('hidden', img.id !== target);
+        });
+        const capEl = document.getElementById(`${group}-cap`);
+        if (capEl && cap) capEl.textContent = cap;
+      });
+    });
+  </script>
+</body>
+</html>

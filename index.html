@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Алексей Куксенко - Сайты, боты и UI-ролики для бизнеса</title>
-  <meta name="description" content="Сайты с калькулятором и выгрузкой КП в PDF, Telegram-боты с Mini App и записью в Google Таблицы, вертикальные UI-ролики 9:16. Самозанятый, чеки НПД." />
+  <meta name="description" content="Сайты с калькулятором и выгрузкой КП в PDF, Telegram-боты с Mini App и записью в Google Таблицы, вертикальные UI-ролики. Самозанятый, чеки НПД." />
   <meta property="og:title" content="Алексей Куксенко - Сайты, боты и UI-ролики для бизнеса" />
-  <meta property="og:description" content="Калькуляторы с PDF-КП за 1 клик, Telegram-воронки с Google Таблицами и UI-ролики 9:16. Сначала демо на тестовой ссылке, потом запуск." />
+  <meta property="og:description" content="Калькуляторы с PDF-КП за 1 клик, Telegram-воронки с Google Таблицами и вертикальные UI-ролики." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0B0C'/%3E%3Crect x='4' y='54' width='56' height='6' fill='%23FF3B1F'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial Black, sans-serif' font-weight='900' font-size='26' fill='%23F2F0EA'%3EAK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,12 +186,16 @@
     .cap:first-child { background: var(--sheet); }
     .cap:last-child { border-right: none; }
     .cap-head { display: flex; align-items: center; justify-content: space-between; }
-    .payload-card {
+    .lead-card {
       background: var(--charcoal); border: 1.5px solid var(--border-dark);
       box-shadow: 5px 5px 0 var(--acid); padding: 14px 16px;
     }
-    .payload-status { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 10px; letter-spacing: 0.06em; color: var(--acid); margin-bottom: 8px; }
-    .payload-pre { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; line-height: 1.48; color: var(--on-dark); white-space: pre; overflow-x: auto; }
+    .lead-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-dark); padding-bottom: 9px; margin-bottom: 8px; }
+    .lead-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid rgba(51,51,58,0.55); }
+    .lead-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .lead-k { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 9.5px; letter-spacing: 0.08em; color: var(--muted-dark); flex-shrink: 0; }
+    .lead-v { font-size: 13px; color: var(--on-dark); text-align: right; }
+    .lead-v.acid { color: var(--acid); font-weight: 600; }
     .cap-idx { font-size: 80px; }
     .cap-idx.verm { color: var(--vermilion); }
     .cap-rule { height: 1.5px; background: var(--ink); margin: 14px 0 22px; }
@@ -260,7 +264,7 @@
       .hero-left > *, .hero-right > *, .bp-band > *, .c1-grid > *, .c2-grid > *, .c3-grid > * { min-width: 0; max-width: 100%; }
       .idx-cell { border-right: none; border-bottom: 1px solid var(--border-dark); padding: 12px 16px; }
       .idx-cell:last-child { border-bottom: none; }
-      .payload-pre { font-size: 10px; white-space: pre-wrap; word-break: break-word; }
+      .lead-v { font-size: 12px; }
       .bp-svg { width: 100%; max-width: 100%; }
       .hero-h1 { font-size: 21px; }
       .hero-slab { font-size: 18px; }
@@ -307,10 +311,10 @@
       </div>
     </div>
     <div class="hero-right">
-      <span class="mono live-tag">LIVE DEMO / CHISTO-PO-DELU</span>
+      <span class="mono live-tag">ЖИВОЕ ДЕМО</span>
       <figure class="plate dark">
         <figcaption class="plate-cap">
-          <span>FIG. 01 - CHISTO-PO-DELU.APP</span>
+          <span>CHISTO-PO-DELU.APP</span>
           <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="5" y1="0" x2="5" y2="10" stroke="#D4FF2B" stroke-width="1.5"/><line x1="0" y1="5" x2="10" y2="5" stroke="#D4FF2B" stroke-width="1.5"/></svg>
         </figcaption>
         <img class="plate-img r169" src="./assets/cleaning_desktop_clean.png" alt="Демо-сайт клининга" />
@@ -327,7 +331,7 @@
     <div class="idx-cell"><span class="idx-num">01 /</span><span>КАЛЬКУЛЯТОРЫ + PDF-КП</span></div>
     <div class="idx-cell"><span class="idx-num">02 /</span><span>TG-БОТЫ + MINI APP</span></div>
     <div class="idx-cell"><span class="idx-num">03 /</span><span>GOOGLE ТАБЛИЦЫ</span></div>
-    <div class="idx-cell"><span class="idx-num verm">04 /</span><span>UI-РОЛИКИ 9:16 / 422-ФЗ</span></div>
+    <div class="idx-cell"><span class="idx-num verm">04 /</span><span>UI-РОЛИКИ ДЛЯ СОЦСЕТЕЙ</span></div>
   </div>
 
   <section id="services" class="caps">
@@ -351,7 +355,7 @@
     <div class="cap">
       <div class="cond cap-idx">03</div>
       <div class="cap-rule"></div>
-      <div class="cap-title">UI-РОЛИКИ 9:16</div>
+      <div class="cap-title">UI-РОЛИКИ</div>
       <div class="cap-desc">Анимация реального интерфейса с субтитрами под Shorts, Reels, VK Клипы и Дзен.</div>
       <div class="mono cap-price">ПО ЗАПРОСУ</div>
     </div>
@@ -360,7 +364,7 @@
   <!-- Inline SVG Architecture Blueprint -->
   <section class="bp-band" aria-label="Схема работы инструмента">
     <div>
-      <div class="mono" style="color:var(--vermilion);font-size:10.5px;">ARCH. 01 / СИСТЕМНАЯ СХЕМА</div>
+      <div class="mono" style="color:var(--vermilion);font-size:10.5px;">КАК ЭТО РАБОТАЕТ</div>
       <div class="mono" style="font-size:13px;margin-top:8px;line-height:1.45;">КАК ЗАЯВКА ПРОХОДИТ БЕЗ РУЧНОЙ ПЕРЕПИСКИ</div>
     </div>
     <svg class="bp-svg" viewBox="0 0 820 82" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -399,9 +403,9 @@
         <h2 class="c1-title">Клининг<br>«Чисто и по делу»</h2>
         <p class="c1-desc">Интерактивная планировка 4 комнат, калькулятор площади и допуслуг с расшифровкой цены, а также скачивание готового КП в PDF за 1 клик.</p>
         <div class="plate-tabs" role="tablist" aria-label="Виды кейса клининга">
-          <button class="ptab active" type="button" data-group="c1" data-target="c1-desk" data-cap="FIG. 01 - DESKTOP 1280x720">FIG. 01 DESKTOP</button>
-          <button class="ptab" type="button" data-group="c1" data-target="c1-pdf" data-cap="FIG. 02 - INSTANT PDF-КП">FIG. 02 PDF-КП</button>
-          <button class="ptab" type="button" data-group="c1" data-target="c1-mob" data-cap="FIG. 03 - MOBILE 9:19">FIG. 03 MOBILE</button>
+          <button class="ptab active" type="button" data-group="c1" data-target="c1-desk" data-cap="ВЕРСИЯ ДЛЯ ПК">ПК</button>
+          <button class="ptab" type="button" data-group="c1" data-target="c1-pdf" data-cap="ГОТОВОЕ PDF-КП">PDF-КП</button>
+          <button class="ptab" type="button" data-group="c1" data-target="c1-mob" data-cap="МОБИЛЬНАЯ ВЕРСИЯ">ТЕЛЕФОН</button>
         </div>
         <div style="margin-top:26px;">
           <a class="btn btn-sheet" href="https://chisto-po-delu.netlify.app/" target="_blank" rel="noopener">chisto-po-delu.netlify.app -&gt;</a>
@@ -409,7 +413,7 @@
       </div>
       <figure class="plate">
         <figcaption class="plate-cap">
-          <span id="c1-cap">FIG. 01 - DESKTOP 1280x720</span>
+          <span id="c1-cap">ВЕРСИЯ ДЛЯ ПК</span>
           <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="5" y1="0" x2="5" y2="10" stroke="#0B0B0C" stroke-width="1.5"/><line x1="0" y1="5" x2="10" y2="5" stroke="#0B0B0C" stroke-width="1.5"/></svg>
         </figcaption>
         <img id="c1-desk" class="plate-img r169" data-panel="c1" src="./assets/cleaning_desktop_clean.png" alt="Калькулятор уборки - десктоп" />
@@ -426,7 +430,7 @@
     <div class="c2-grid">
       <figure class="plate dark">
         <figcaption class="plate-cap">
-          <span id="c2-cap">FIG. 04 - QUIZ + AUTO-FOLLOWUP + GOOGLE SHEET</span>
+          <span id="c2-cap">КВИЗ И GOOGLE ТАБЛИЦА</span>
           <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="5" y1="0" x2="5" y2="10" stroke="#D4FF2B" stroke-width="1.5"/><line x1="0" y1="5" x2="10" y2="5" stroke="#D4FF2B" stroke-width="1.5"/></svg>
         </figcaption>
         <img id="c2-quiz" class="plate-img r169" data-panel="c2" src="./assets/bot_demo_quiz.png" alt="Квиз и Google Таблица" />
@@ -434,19 +438,19 @@
       </figure>
       <div style="display:flex;flex-direction:column;gap:20px;">
         <div class="plate-tabs dark" style="margin-top:0;" role="tablist" aria-label="Виды кейса бота">
-          <button class="ptab active" type="button" data-group="c2" data-target="c2-quiz" data-cap="FIG. 04 - QUIZ + AUTO-FOLLOWUP + GOOGLE SHEET">FIG. 04 КВИЗ</button>
-          <button class="ptab" type="button" data-group="c2" data-target="c2-mini" data-cap="FIG. 05 - MINI APP ВИТРИНА ТАРИФОВ">FIG. 05 MINI APP</button>
+          <button class="ptab active" type="button" data-group="c2" data-target="c2-quiz" data-cap="КВИЗ И GOOGLE ТАБЛИЦА">КВИЗ И ТАБЛИЦА</button>
+          <button class="ptab" type="button" data-group="c2" data-target="c2-mini" data-cap="ВИТРИНА MINI APP">MINI APP</button>
         </div>
         <p style="font-size:15.5px;line-height:1.55;color:var(--muted-dark);">3 шага квиза, проверка подписки, PDF-гайд, автодожим по таймеру, витрина 4 тарифов в Mini App и запись заявки в Google Таблицу за 1-2 сек.</p>
-        <div class="payload-card">
-          <div class="payload-status">POST /sheets/append  200 OK  1.4s</div>
-          <div class="payload-pre">{
-  "source": "voronka_demo2026_bot",
-  "area_m2": 65,
-  "total_rub": 8450,
-  "pdf": "KP-261117.pdf",
-  "sheet_row": 148
-}</div>
+        <div class="lead-card">
+          <div class="lead-head">
+            <span class="mono" style="font-size:9.5px;color:var(--acid);">НОВАЯ ЗАЯВКА В TELEGRAM</span>
+            <span style="width:8px;height:8px;background:var(--acid);display:inline-block;"></span>
+          </div>
+          <div class="lead-row"><span class="lead-k">КЛИЕНТ</span><span class="lead-v">Сергей</span></div>
+          <div class="lead-row"><span class="lead-k">ЦЕЛЬ</span><span class="lead-v">Подготовка к экзамену</span></div>
+          <div class="lead-row"><span class="lead-k">ФОРМАТ</span><span class="lead-v">Мини-группа до 5 человек</span></div>
+          <div class="lead-row"><span class="lead-k">ТАБЛИЦА</span><span class="lead-v acid">Строка добавлена автоматически</span></div>
         </div>
         <a class="btn btn-verm btn-acid-shadow" href="https://t.me/voronka_demo2026_bot" target="_blank" rel="noopener">voronka_demo2026_bot -&gt;</a>
       </div>
@@ -458,19 +462,19 @@
     <div class="c3-grid">
       <figure class="plate">
         <figcaption class="plate-cap">
-          <span>FIG. 06 - 9:16</span>
+          <span>ДЕМО UI-РОЛИКА</span>
           <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="5" y1="0" x2="5" y2="10" stroke="#0B0B0C" stroke-width="1.5"/><line x1="0" y1="5" x2="10" y2="5" stroke="#0B0B0C" stroke-width="1.5"/></svg>
         </figcaption>
-        <img class="plate-img r916" src="./assets/workui_motion_frame.png" alt="UI-ролик WorkUI 9:16" />
+        <img class="plate-img r916" src="./assets/workui_motion_frame.png" alt="Демо UI-ролика" />
       </figure>
       <div>
-        <span class="tag tag-verm">CASE 03 / 1080x1920</span>
-        <h2 class="unb" style="font-size:clamp(24px,2.9vw,38px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-top:18px;">UI-ролики 9:16<br>для бизнеса</h2>
+        <span class="tag tag-verm">CASE 03 / SHORTS И REELS</span>
+        <h2 class="unb" style="font-size:clamp(24px,2.9vw,38px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-top:18px;">UI-ролики<br>для бизнеса</h2>
         <p style="font-size:16.5px;color:var(--muted);line-height:1.52;margin-top:18px;">Анимация реального интерфейса на Remotion с динамическими субтитрами для Shorts, Reels, VK Клипов и Дзена. Показывает работу калькулятора или бота в действии.</p>
       </div>
       <div class="c3-stats">
-        <div><div class="cond" style="font-size:60px;">30 FPS</div><div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px;">ПЛАВНЫЙ МОУШН REMOTION</div></div>
-        <div><div class="cond" style="font-size:60px;">9:16</div><div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px;">SHORTS / REELS / VK / ДЗЕН</div></div>
+        <div><div class="cond" style="font-size:60px;">REMOTION</div><div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px;">АНИМАЦИЯ РЕАЛЬНОГО ИНТЕРФЕЙСА</div></div>
+        <div><div class="cond" style="font-size:60px;">4 ПЛОЩАДКИ</div><div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px;">SHORTS, REELS, VK КЛИПЫ, ДЗЕН</div></div>
         <div><div class="cond" style="font-size:60px;color:var(--vermilion);">15-20%</div><div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px;">ПАРТНЁРАМ ЗА КЛИЕНТА</div></div>
       </div>
     </div>
@@ -504,8 +508,8 @@
         <a href="https://t.me/ak_bots_tools">t.me/ak_bots_tools</a>
         <a href="https://vc.ru/id6223673">vc.ru/id6223673</a>
         <a style="font-size:15px;" href="mailto:aleksey.kuksenko.main@gmail.com">aleksey.kuksenko.main@gmail.com</a>
-        <a style="font-size:13px;border-top:1.5px solid rgba(11,11,12,0.35);padding-top:14px;" href="./docs/AK_KP_Proposal.pdf" target="_blank" rel="noopener">СКАЧАТЬ PDF-КП (A4, 4 СТР.) -&gt;</a>
-        <a style="font-size:13px;" href="./docs/AK_Cases_Presentation.pdf" target="_blank" rel="noopener">ПРЕЗЕНТАЦИЯ КЕЙСОВ (16:9) -&gt;</a>
+        <a style="font-size:13px;border-top:1.5px solid rgba(11,11,12,0.35);padding-top:14px;" href="./docs/AK_KP_Proposal.pdf" target="_blank" rel="noopener">КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ PDF -&gt;</a>
+        <a style="font-size:13px;" href="./docs/AK_Cases_Presentation.pdf" target="_blank" rel="noopener">ПРЕЗЕНТАЦИЯ КЕЙСОВ PDF -&gt;</a>
       </div>
       <div class="mono" style="color:var(--carbon);font-size:10px;line-height:1.5;">САМОЗАНЯТЫЙ, НПД 422-ФЗ<br>ЧЕК В "МОЙ НАЛОГ" НА КАЖДЫЙ ПЛАТЁЖ</div>
     </div>

@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Чисто и по делу - Уборка квартир и домов",
+  "short_name": "Чисто и по делу",
+  "description": "Интерактивный выбор комнат, расчёт уборки и подготовка предложения в PDF",
+  "lang": "ru-RU",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f3f4",
+  "theme_color": "#292a29",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
